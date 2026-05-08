@@ -647,6 +647,7 @@ elif menu == "🏭 Produksi":
                     if ok:
                         st.success("✅ Data produksi dihapus!")
                         st.rerun()
+
 # =====================================================
 # PRODUK JADI
 # =====================================================
@@ -999,33 +1000,52 @@ elif menu == "📊 Laporan Bulanan":
     """, unsafe_allow_html=True)
 
     # ==========================================
-    # FITUR EKSPOR DATA (LANGSUNG KE FOLDER LOKAL)
+    # FITUR EKSPOR DATA (UNTUK STREAMLIT CLOUD)
     # ==========================================
     st.divider()
-    st.markdown("### 📥 Ekspor Laporan Bulanan (Lokal)")
-    
-    # Menentukan lokasi folder penyimpanan (bisa diubah sesuai keinginan)
-    save_dir = os.path.dirname(os.path.abspath(__file__))
+    st.markdown("### 📥 Ekspor Laporan Bulanan")
     
     col_dl1, col_dl2 = st.columns(2)
     
     with col_dl1:
         if not penjualan_b.empty:
-            if st.button("💾 Simpan Data Penjualan ke Folder", use_container_width=True):
-                file_path = os.path.join(save_dir, f"Laporan_Penjualan_{prefix}.csv")
-                tampil.to_csv(file_path, index=False)
-                st.success(f"File berhasil disimpan di: {file_path}")
+            # Mengubah dataframe pandas menjadi format CSV
+            csv_penjualan = tampil.to_csv(index=False).encode('utf-8')
+            st.download_button(
+                label="📥 Unduh Data Penjualan (CSV)",
+                data=csv_penjualan,
+                file_name=f"Laporan_Penjualan_{prefix}.csv",
+                mime="text/csv",
+                use_container_width=True
+            )
         else:
-            st.button("💾 Simpan Data Penjualan ke Folder", disabled=True, use_container_width=True)
+            st.download_button(
+                label="📥 Unduh Data Penjualan (CSV)",
+                data="",
+                file_name=f"Laporan_Penjualan_{prefix}.csv",
+                disabled=True,
+                use_container_width=True
+            )
 
     with col_dl2:
         if not pengeluaran_b.empty:
-            if st.button("💾 Simpan Data Pengeluaran ke Folder", use_container_width=True):
-                file_path = os.path.join(save_dir, f"Laporan_Pengeluaran_{prefix}.csv")
-                tampil_k.to_csv(file_path, index=False)
-                st.success(f"File berhasil disimpan di: {file_path}")
+            # Mengubah dataframe pandas menjadi format CSV
+            csv_pengeluaran = tampil_k.to_csv(index=False).encode('utf-8')
+            st.download_button(
+                label="📥 Unduh Data Pengeluaran (CSV)",
+                data=csv_pengeluaran,
+                file_name=f"Laporan_Pengeluaran_{prefix}.csv",
+                mime="text/csv",
+                use_container_width=True
+            )
         else:
-            st.button("💾 Simpan Data Pengeluaran ke Folder", disabled=True, use_container_width=True)
+            st.download_button(
+                label="📥 Unduh Data Pengeluaran (CSV)",
+                data="",
+                file_name=f"Laporan_Pengeluaran_{prefix}.csv",
+                disabled=True,
+                use_container_width=True
+            )
 
 # =====================================================
 # PROFIL UMKM
